@@ -448,4 +448,44 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       render();
     })();
   </script>
+  <script>
+    (() => {
+      const confirmButton = document.querySelector('aside button.w-full');
+      if (!confirmButton) return;
+
+      confirmButton.addEventListener('click', () => {
+        const cart = JSON.parse(localStorage.getItem('community-cart') || '{}');
+        const totalItems = Object.values(cart).reduce((sum, quantity) => sum + Number(quantity || 0), 0);
+        if (!totalItems) {
+          alert('กรุณาเพิ่มสินค้าลงตะกร้าก่อนยืนยันคำสั่งซื้อ');
+          return;
+        }
+
+        const orderNumber = `CBL-${Date.now().toString().slice(-6)}`;
+        localStorage.setItem('community-last-order', JSON.stringify({
+          orderNumber,
+          totalItems,
+          createdAt: new Date().toISOString()
+        }));
+        localStorage.removeItem('community-cart');
+
+        const confirmation = document.createElement('div');
+        confirmation.className = 'fixed inset-0 z-50 bg-light-on-surface/40 flex items-center justify-center p-gutter-lg';
+        confirmation.innerHTML = `
+          <section role="dialog" aria-modal="true" aria-labelledby="order-confirmed-title" class="w-full max-w-lg rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl shadow-lg text-center">
+            <div class="mx-auto mb-gutter-lg w-16 h-16 rounded-full bg-light-secondary text-light-on-secondary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[34px]" aria-hidden="true">check</span>
+            </div>
+            <h2 id="order-confirmed-title" class="font-headline text-headline-lg text-light-on-surface">ยืนยันคำสั่งซื้อสำเร็จ</h2>
+            <p class="mt-gutter-sm text-body-md text-light-on-surface-variant">ขอบคุณที่อุดหนุนร้านค้าชุมชน เรากำลังเตรียมสินค้าให้คุณ</p>
+            <div class="mt-gutter-lg rounded bg-light-surface-container p-gutter-md text-left">
+              <div class="flex justify-between gap-gutter-md"><span class="text-light-on-surface-variant">เลขที่คำสั่งซื้อ</span><strong class="font-mono text-light-primary">${orderNumber}</strong></div>
+              <div class="mt-gutter-xs flex justify-between gap-gutter-md"><span class="text-light-on-surface-variant">จำนวนสินค้า</span><strong>${totalItems} ชิ้น</strong></div>
+            </div>
+            <a href="../desktop_1/code.html" class="mt-gutter-xl inline-flex w-full items-center justify-center rounded bg-light-primary px-gutter-md py-gutter-md font-label text-label-lg text-light-on-primary">กลับไปเลือกซื้อสินค้า</a>
+          </section>`;
+        document.body.appendChild(confirmation);
+      });
+    })();
+  </script>
 </body></html>
