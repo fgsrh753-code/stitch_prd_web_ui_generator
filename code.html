@@ -1,0 +1,360 @@
+<!DOCTYPE html><html lang="th"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ตลาดชุมชนบ้านเรา — หน้าร้านค้า</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'warning': '#B45309',
+        'info': '#0369A1',
+        'light-primary': '#1F5E24',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#144218',
+        'light-on-primary-container': '#C8E6C9',
+        'light-secondary': '#1E2220',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#343A37',
+        'light-on-secondary-container': '#F2F4F3',
+        'light-tertiary': '#D97706',
+        'light-on-tertiary': '#2A2A2A',
+        'light-tertiary-container': '#FEF3C7',
+        'light-on-tertiary-container': '#78350F',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF6D6',
+        'light-on-background': '#181A18',
+        'light-surface': '#FFF6D6',
+        'light-surface-dim': '#E8D99B',
+        'light-surface-bright': '#FFF9E3',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FCD86B',
+        'light-surface-container': '#F9EEBD',
+        'light-surface-container-high': '#F3E5A8',
+        'light-surface-container-highest': '#EDE09E',
+        'light-on-surface': '#181A18',
+        'light-surface-variant': '#E2F3DE',
+        'light-on-surface-variant': '#2C352E',
+        'light-outline': '#5F6B62',
+        'light-outline-variant': '#C7C9B8',
+        'light-inverse-surface': '#1E2220',
+        'light-inverse-on-surface': '#F2F4F3',
+        'light-inverse-primary': '#81C784',
+        'dark-primary': '#C3C0FF',
+        'dark-on-primary': '#1F00A4',
+        'dark-primary-container': '#4338CA',
+        'dark-on-primary-container': '#C1BEFF',
+        'dark-secondary': '#FFB3B6',
+        'dark-on-secondary': '#68001A',
+        'dark-secondary-container': '#CC003C',
+        'dark-on-secondary-container': '#FFDCDC',
+        'dark-tertiary': '#6BD8CB',
+        'dark-on-tertiary': '#003732',
+        'dark-tertiary-container': '#005C54',
+        'dark-on-tertiary-container': '#69D6C9',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111416',
+        'dark-on-background': '#E1E2E6',
+        'dark-surface': '#111416',
+        'dark-surface-dim': '#111416',
+        'dark-surface-bright': '#37393D',
+        'dark-surface-container-lowest': '#0C0E11',
+        'dark-surface-container-low': '#191C1F',
+        'dark-surface-container': '#1D2023',
+        'dark-surface-container-high': '#272A2D',
+        'dark-surface-container-highest': '#323538',
+        'dark-on-surface': '#E1E2E6',
+        'dark-surface-variant': '#464554',
+        'dark-on-surface-variant': '#C7C4D7',
+        'dark-outline': '#918FA0',
+        'dark-outline-variant': '#464554',
+        'dark-inverse-surface': '#E1E2E6',
+        'dark-inverse-on-surface': '#2E3134',
+        'dark-inverse-primary': '#5148D7',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alegreya"', 'sans-serif'],
+        'headline': ['"Alegreya"', 'sans-serif'],
+        'title': ['"Recursive"', 'sans-serif'],
+        'body': ['"Recursive"', 'sans-serif'],
+        'label': ['"Recursive"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700&amp;family=Recursive:wght@400;500;600&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    body { font-family: "Recursive", "Noto Sans Thai", sans-serif; }
+    .font-headline, .font-display { font-family: "Alegreya", "Noto Sans Thai", sans-serif; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Customer Header -->
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <a href="../desktop_1/code.html" class="flex items-center gap-gutter-sm">
+          <span class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">storefront</span>
+          </span>
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">ตลาดชุมชนบ้านเรา</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">ชุมชนคลองบางหลวง • ส่งไวในพื้นที่</span>
+          </div>
+        </a>
+
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="search" class="relative flex items-center w-80">
+          <span class="sr-only font-label text-label-lg" data-design-text-token="label-lg">ค้นหาสินค้า</span>
+          <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-gutter-md pointer-events-none">search</span>
+          <input id="search-products" type="search" placeholder="ค้นหาผักสด อาหาร หรือ OTOP..." class="w-full pl-9 pr-gutter-md py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        </label>
+
+        <nav aria-label="Main navigation" class="flex items-center gap-gutter-sm">
+          <a href="../desktop_1/code.html" class="px-gutter-md py-1.5 rounded bg-light-surface-variant text-light-primary font-label text-label-lg" data-design-text-token="label-lg">ร้านค้าชุมชน</a>
+          <a href="../desktop_3/code.html" class="px-gutter-md py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg" data-design-text-token="label-lg">สำหรับร้านค้า</a>
+          <button id="open-register" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:border-light-primary hover:text-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_add</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">สมัครสมาชิก</span>
+          </button>
+          <a href="../desktop_2/code.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_basket</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">ตะกร้า</span>
+            <span id="cart-count" class="font-mono text-mono-sm px-gutter-xs rounded-full bg-light-secondary text-light-on-secondary tabular-nums" data-design-text-token="mono-sm">3</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-[1200px] w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-section">
+
+      <!-- Community Hero Banner -->
+      <section class="grid grid-cols-[1.1fr_1fr] gap-gutter-xl items-center rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-xl">
+        <div class="flex flex-col gap-gutter-md">
+          <span class="inline-flex self-start items-center gap-gutter-xs px-gutter-md py-0.5 rounded-full bg-light-surface-variant text-light-primary font-label text-label-sm" data-design-text-token="label-sm">ส่งตรงจากสวนและครัวชุมชนทุกเช้า</span>
+          <h1 class="font-display text-display-lg text-light-on-surface text-balance" data-design-text-token="display-lg">ของดีบ้านเรา สดใหม่ถึงหน้าบ้านใน 45 นาที</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-md">อุดหนุนผักอินทรีย์ อาหารทำสด งานฝีมือ OTOP และของใช้ประจำวันจาก 18 ร้านค้าในชุมชน เลือกได้ทั้งรับเองที่จุดนัดรับหรือให้ส่งถึงบ้าน</p>
+          <div class="flex items-center gap-gutter-md pt-gutter-xs">
+            <span class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary" data-design-text-token="label-lg">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">local_shipping</span>
+              ส่งฟรีเมื่อสั่งครบ ฿150
+            </span>
+            <span class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-secondary" data-design-text-token="label-lg">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">store</span>
+              รับเองที่ศาลาชุมชน 08:00–19:00
+            </span>
+          </div>
+        </div>
+        <div class="rounded-md overflow-hidden border border-light-outline-variant">
+          <img src="./images/hero.jpg" alt="ตลาดชุมชนบ้านเรา ผักสดและงานฝีมือท้องถิ่น" class="w-full h-64 object-cover">
+        </div>
+      </section>
+
+      <!-- Category Filter Row -->
+      <section class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <h2 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">สินค้าแนะนำประจำวัน</h2>
+          <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="หมวดหมู่สินค้า">
+            <button data-cat="all" data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" class="cat-chip px-gutter-md py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change">ทั้งหมด</button>
+            <button data-cat="fresh" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="cat-chip px-gutter-md py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:border-light-primary font-label text-label-lg transition-colors duration-state-change">ผักสดและผลไม้</button>
+            <button data-cat="food" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="cat-chip px-gutter-md py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:border-light-primary font-label text-label-lg transition-colors duration-state-change">อาหารและเครื่องแกง</button>
+            <button data-cat="otop" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="cat-chip px-gutter-md py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:border-light-primary font-label text-label-lg transition-colors duration-state-change">สินค้า OTOP</button>
+            <button data-cat="daily" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="cat-chip px-gutter-md py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:border-light-primary font-label text-label-lg transition-colors duration-state-change">ของใช้ในบ้าน</button>
+          </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="product-grid" class="grid grid-cols-3 gap-gutter-xl items-stretch">
+          <!-- Cards populated cleanly -->
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-light-outline-variant bg-light-surface-container-low py-gutter-lg">
+      <div class="max-w-[1200px] mx-auto px-page-margin flex items-center justify-between text-body-sm text-light-on-surface-variant">
+        <span data-design-text-token="body-sm">ตลาดชุมชนบ้านเรา • สนับสนุนเศรษฐกิจฐานราก</span>
+        <span data-design-text-token="body-sm">เปิดรับออเดอร์ทุกวัน 07:00 – 20:00 น.</span>
+      </div>
+    </footer>
+  </div>
+
+  <script data-stitch-original-script="812ec7b2b686750e===../../images/prod_veggies.jpg|||307cfcdb1fcd2a45===../../images/prod_chili_paste.jpg|||5dc16b0feab73c5a===../../images/prod_woven_bag.jpg|||e1e1824db1f3141f===../../images/prod_mango.jpg|||fb47827551f8c4e5===../../images/prod_coconut_soap.jpg|||812ec7b2b686750e===../../images/prod_veggies.jpg">
+    (function () {
+      var PRODUCTS = [
+        { id: 1, name: "ผักบุ้งจีนและมะเขือเทศอินทรีย์", shop: "สวนป้ามาลี • หมู่ 3", cat: "fresh", price: 45, unit: "ชุด 500 กรัม", img: "./images/prod_veggies.jpg", badge: "เก็บสดเช้านี้" },
+        { id: 2, name: "น้ำพริกเผาสูตรโบราณ (กระปุกแก้ว)", shop: "ครัวแม่สมศรี • หมู่ 1", cat: "food", price: 65, unit: "200 กรัม", img: "./images/prod_chili_paste.jpg", badge: "ขายดี" },
+        { id: 3, name: "กระเป๋าสานกระจูดทอมือ OTOP", shop: "กลุ่มแม่บ้านคลองหลวง", cat: "otop", price: 320, unit: "1 ใบ", img: "./images/prod_woven_bag.jpg", badge: "OTOP 5 ดาว" },
+        { id: 4, name: "มะม่วงน้ำดอกไม้สุกคัดเกรด", shop: "สวนลุงชัย • หมู่ 5", cat: "fresh", price: 95, unit: "1 กิโลกรัม", img: "./images/prod_mango.jpg", badge: "หวานธรรมชาติ" },
+        { id: 5, name: "สบู่สมุนไพรน้ำมันมะพร้าว-ตะไคร้", shop: "วิสาหกิจบ้านรักษ์สมุนไพร", cat: "daily", price: 55, unit: "ก้อน 100 กรัม", img: "./images/prod_coconut_soap.jpg", badge: "ธรรมชาติ 100%" },
+        { id: 6, name: "ชุดผักสวนครัวพร้อมปรุงต้มยำ", shop: "สวนป้ามาลี • หมู่ 3", cat: "fresh", price: 35, unit: "ชุด 300 กรัม", img: "./images/prod_veggies.jpg", badge: "พร้อมส่ง" }
+      ];
+
+      var activeCat = "all";
+      var cartCount = 3;
+
+      function renderProducts() {
+        var grid = document.getElementById("product-grid");
+        var q = document.getElementById("search-products").value.trim().toLowerCase();
+        grid.innerHTML = "";
+
+        PRODUCTS.filter(function (p) {
+          if (activeCat !== "all" && p.cat !== activeCat) return false;
+          if (q && p.name.toLowerCase().indexOf(q) === -1 && p.shop.toLowerCase().indexOf(q) === -1) return false;
+          return true;
+        }).forEach(function (p) {
+          var card = document.createElement("article");
+          card.setAttribute("data-component-id", "card-action");
+          card.setAttribute("data-component-type", "card");
+          card.setAttribute("data-component-variant", "action");
+          card.className = "rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col justify-between h-full";
+          card.innerHTML =
+            '<div>' +
+              '<div class="relative">' +
+                '<img src="' + p.img + '" alt="' + p.name + '" class="w-full h-48 object-cover">' +
+              '</div>' +
+              '<div class="p-gutter-lg flex flex-col gap-gutter-xs">' +
+                '<div class="flex items-center justify-between gap-gutter-sm">' +
+                  '<span class="font-label text-label-sm px-gutter-sm py-0.5 rounded-full bg-light-surface-variant text-light-primary" data-design-text-token="label-sm">' + p.badge + '</span>' +
+                  '<span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">' + p.unit + '</span>' +
+                '</div>' +
+                '<h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface pt-gutter-xs">' + p.name + '</h3>' +
+                '<p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">' + p.shop + '</p>' +
+              '</div>' +
+            '</div>' +
+            '<footer class="px-gutter-lg pb-gutter-lg pt-gutter-sm flex items-center justify-between gap-gutter-sm">' +
+              '<span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary tabular-nums">฿' + p.price + '</span>' +
+              '<button type="button" class="add-btn inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">' +
+                '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">add_shopping_cart</span>' +
+                '<span data-design-text-token="label-lg" class="font-label text-label-lg">เพิ่มลงตะกร้า</span>' +
+              '</button>' +
+            '</footer>';
+
+          card.querySelector(".add-btn").addEventListener("click", function () {
+            cartCount += 1;
+            document.getElementById("cart-count").textContent = cartCount;
+          });
+          grid.appendChild(card);
+        });
+      }
+
+      document.querySelectorAll(".cat-chip").forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          activeCat = chip.getAttribute("data-cat");
+          document.querySelectorAll(".cat-chip").forEach(function (c) {
+            var on = c.getAttribute("data-cat") === activeCat;
+            c.setAttribute("aria-pressed", on ? "true" : "false");
+            c.className = on
+              ? "cat-chip px-gutter-md py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change"
+              : "cat-chip px-gutter-md py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:border-light-primary font-label text-label-lg transition-colors duration-state-change";
+          });
+          renderProducts();
+        });
+      });
+
+      document.getElementById("search-products").addEventListener("input", renderProducts);
+      renderProducts();
+
+      var regModal = document.getElementById("register-modal");
+      document.getElementById("open-register").addEventListener("click", function () {
+        regModal.classList.remove("hidden");
+      });
+      document.getElementById("close-register").addEventListener("click", function () {
+        regModal.classList.add("hidden");
+      });
+      document.getElementById("register-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        regModal.classList.add("hidden");
+      });
+    })();
+  </script>
+
+  <!-- Member Registration Modal -->
+  <div id="register-modal" class="fixed inset-0 z-30 bg-light-on-surface/40 flex items-center justify-center p-gutter-lg hidden" role="dialog" aria-modal="true" aria-labelledby="register-title">
+    <div class="w-full max-w-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl shadow-lg flex flex-col gap-gutter-lg">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-8 h-8 rounded bg-light-surface-variant text-light-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_add</span>
+          </span>
+          <h2 id="register-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">สมัครสมาชิกตลาดชุมชน</h2>
+        </div>
+        <button id="close-register" type="button" aria-label="ปิดหน้าต่าง" class="w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <form id="register-form" class="flex flex-col gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-lg text-light-on-surface">ชื่อ-นามสกุล</span>
+          <input type="text" required placeholder="เช่น คุณวิภาวี สุขใจ" class="px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-lg text-light-on-surface">เบอร์โทรศัพท์ (ใช้รับแจ้งเตือนออเดอร์)</span>
+          <input type="tel" required placeholder="08X-XXX-XXXX" class="px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md font-mono">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-lg text-light-on-surface">หมู่บ้าน / ซอยในชุมชน</span>
+          <input type="text" required placeholder="เช่น หมู่ 3 ซอย 4" class="px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md">
+        </label>
+        <button type="submit" class="w-full py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg">ยืนยันสมัครสมาชิก</button>
+      </form>
+    </div>
+  </div>
+
+
+</body></html>
