@@ -1,0 +1,388 @@
+<!DOCTYPE html><html lang="th"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ติดต่อแอดมินและแจ้งปัญหา — ตลาดชุมชนบ้านเรา</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'warning': '#B45309',
+        'info': '#0369A1',
+        'light-primary': '#1F5E24',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#144218',
+        'light-on-primary-container': '#C8E6C9',
+        'light-secondary': '#1E2220',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#343A37',
+        'light-on-secondary-container': '#F2F4F3',
+        'light-tertiary': '#D97706',
+        'light-on-tertiary': '#2A2A2A',
+        'light-tertiary-container': '#FEF3C7',
+        'light-on-tertiary-container': '#78350F',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF6D6',
+        'light-on-background': '#181A18',
+        'light-surface': '#FFF6D6',
+        'light-surface-dim': '#E8D99B',
+        'light-surface-bright': '#FFF9E3',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FCD86B',
+        'light-surface-container': '#F9EEBD',
+        'light-surface-container-high': '#F3E5A8',
+        'light-surface-container-highest': '#EDE09E',
+        'light-on-surface': '#181A18',
+        'light-surface-variant': '#E2F3DE',
+        'light-on-surface-variant': '#2C352E',
+        'light-outline': '#5F6B62',
+        'light-outline-variant': '#C7C9B8',
+        'light-inverse-surface': '#1E2220',
+        'light-inverse-on-surface': '#F2F4F3',
+        'light-inverse-primary': '#81C784',
+        'dark-primary': '#C3C0FF',
+        'dark-on-primary': '#1F00A4',
+        'dark-primary-container': '#4338CA',
+        'dark-on-primary-container': '#C1BEFF',
+        'dark-secondary': '#FFB3B6',
+        'dark-on-secondary': '#68001A',
+        'dark-secondary-container': '#CC003C',
+        'dark-on-secondary-container': '#FFDCDC',
+        'dark-tertiary': '#6BD8CB',
+        'dark-on-tertiary': '#003732',
+        'dark-tertiary-container': '#005C54',
+        'dark-on-tertiary-container': '#69D6C9',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111416',
+        'dark-on-background': '#E1E2E6',
+        'dark-surface': '#111416',
+        'dark-surface-dim': '#111416',
+        'dark-surface-bright': '#37393D',
+        'dark-surface-container-lowest': '#0C0E11',
+        'dark-surface-container-low': '#191C1F',
+        'dark-surface-container': '#1D2023',
+        'dark-surface-container-high': '#272A2D',
+        'dark-surface-container-highest': '#323538',
+        'dark-on-surface': '#E1E2E6',
+        'dark-surface-variant': '#464554',
+        'dark-on-surface-variant': '#C7C4D7',
+        'dark-outline': '#918FA0',
+        'dark-outline-variant': '#464554',
+        'dark-inverse-surface': '#E1E2E6',
+        'dark-inverse-on-surface': '#2E3134',
+        'dark-inverse-primary': '#5148D7',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alegreya"', 'sans-serif'],
+        'headline': ['"Alegreya"', 'sans-serif'],
+        'title': ['"Recursive"', 'sans-serif'],
+        'body': ['"Recursive"', 'sans-serif'],
+        'label': ['"Recursive"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700&amp;family=Recursive:wght@400;500;600&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    body { font-family: "Recursive", "Noto Sans Thai", sans-serif; }
+    .font-headline, .font-display { font-family: "Alegreya", "Noto Sans Thai", sans-serif; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Customer Header -->
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <a href="../desktop_1/code.html" class="flex items-center gap-gutter-sm">
+          <span class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">storefront</span>
+          </span>
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">ตลาดชุมชนบ้านเรา</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">ชุมชนคลองบางหลวง • ส่งไวในพื้นที่</span>
+          </div>
+        </a>
+
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="search" class="relative flex items-center w-64">
+          <span class="sr-only font-label text-label-lg" data-design-text-token="label-lg">ค้นหาสินค้า</span>
+          <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-gutter-md pointer-events-none">search</span>
+          <input type="search" placeholder="ค้นหาผักสด อาหาร หรือ OTOP..." class="w-full pl-9 pr-gutter-md py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        </label>
+
+        <nav aria-label="Main navigation" class="flex items-center gap-gutter-sm">
+          <a href="../desktop_1/code.html" class="px-gutter-md py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg" data-design-text-token="label-lg">ร้านค้าชุมชน</a>
+          <a href="../desktop_4/code.html" class="px-gutter-md py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg" data-design-text-token="label-lg">หมวดหมู่ทั้งหมด</a>
+          <a href="../desktop_5/code.html" class="px-gutter-md py-1.5 rounded bg-light-surface-variant text-light-primary font-label text-label-lg" data-design-text-token="label-lg">ติดต่อแอดมิน</a>
+          <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:border-light-primary hover:text-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_add</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">สมัครสมาชิก</span>
+          </button>
+          <a href="../desktop_2/code.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_basket</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">ตะกร้า</span>
+            <span class="font-mono text-mono-sm px-gutter-xs rounded-full bg-light-secondary text-light-on-secondary tabular-nums" data-design-text-token="mono-sm">3</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-[1200px] w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-section">
+
+      <!-- Page Header -->
+      <section class="flex flex-wrap items-end justify-between gap-gutter-lg border-b border-light-outline-variant pb-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">หน้าแรก / ติดต่อแอดมินและแจ้งปัญหา</span>
+          <h1 class="font-display text-display-lg text-light-on-surface" data-design-text-token="display-lg">ศูนย์ช่วยเหลือและติดต่อแอดมินชุมชน</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">แจ้งปัญหาคำสั่งซื้อ สินค้าเสียหาย หรือสอบถามข้อมูลกับผู้ดูแลตลาดชุมชนคลองบางหลวง</p>
+        </div>
+        <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-1 rounded-full bg-light-surface-variant text-light-primary font-label text-label-sm" data-design-text-token="label-sm">
+          <span class="w-2 h-2 rounded-full bg-success"></span>
+          แอดมินพร้อมให้บริการ 07:00 – 20:00 น.
+        </span>
+      </section>
+
+      <!-- Main 2-Column Content -->
+      <div class="grid grid-cols-[1.25fr_1fr] gap-gutter-xl items-start">
+
+        <!-- Left Column: Report Issue / Contact Admin Form -->
+        <section class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">ส่งเรื่องแจ้งปัญหาหรือติดต่อแอดมิน</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">แอดมินชุมชนจะติดต่อกลับภายใน 15–30 นาทีในเวลาทำการ</p>
+          </div>
+
+          <div id="submit-alert" class="hidden p-gutter-md rounded bg-light-surface-variant border border-light-primary text-light-primary font-label text-label-lg">
+            ส่งเรื่องถึงแอดมินเรียบร้อยแล้ว! ดูสถานะได้ที่รายการทางขวา
+          </div>
+
+          <form id="support-form" class="flex flex-col gap-gutter-md">
+            <!-- Issue Topic Chips -->
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">ประเภทเรื่อง</span>
+              <div class="flex flex-wrap gap-gutter-sm" role="group" aria-label="ประเภทปัญหา">
+                <button type="button" data-topic="ปัญหาการจัดส่ง" class="topic-chip px-gutter-md py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">ปัญหาการจัดส่ง</button>
+                <button type="button" data-topic="สินค้าเสียหาย / ไม่ตรงปก" class="topic-chip px-gutter-md py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm">สินค้าเสียหาย / ไม่ตรงปก</button>
+                <button type="button" data-topic="การชำระเงิน / คืนเงิน" class="topic-chip px-gutter-md py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm">การชำระเงิน / คืนเงิน</button>
+                <button type="button" data-topic="สอบถามทั่วไป" class="topic-chip px-gutter-md py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm">สอบถามทั่วไป</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-gutter-md">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">รหัสออเดอร์ (ถ้ามี)</span>
+                <select id="ticket-order" class="px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md font-mono text-light-on-surface focus:border-light-primary">
+                  <option value="ORD-204">ORD-204 (ผักบุ้งจีนอินทรีย์)</option>
+                  <option value="ORD-203">ORD-203 (มะม่วงน้ำดอกไม้)</option>
+                  <option value="ทั่วไป">ไม่ระบุรหัสออเดอร์</option>
+                </select>
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">เบอร์โทรติดต่อกลับ</span>
+                <input id="ticket-phone" type="tel" required value="089-456-7890" class="px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md font-mono text-light-on-surface focus:border-light-primary">
+              </label>
+            </div>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">หัวข้อเรื่อง</span>
+              <input id="ticket-subject" type="text" required placeholder="เช่น ขอเลื่อนเวลารับสินค้าที่ศาลาชุมชน" class="px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary">
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">รายละเอียดเพิ่มเติม</span>
+              <textarea id="ticket-detail" rows="4" required placeholder="อธิบายรายละเอียดเพื่อให้แอดมินและร้านค้าช่วยดูแลได้รวดเร็ว..." class="px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary"></textarea>
+            </label>
+
+            <div class="pt-gutter-xs flex items-center justify-end gap-gutter-md">
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center gap-gutter-xs px-gutter-xl py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">ส่งเรื่องถึงแอดมิน</span>
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Right Column: Direct Admin Channels + Ticket History -->
+        <div class="flex flex-col gap-gutter-xl">
+
+          <!-- Direct Contact Card -->
+          <section class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-10 h-10 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">support_agent</span>
+              </span>
+              <div>
+                <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">ติดต่อแอดมินชุมชนโดยตรง</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">ผู้ดูแลประจำวัน: คุณสมพร (ศาลาประชาคม หมู่ 2)</p>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant">
+              <div class="flex items-center justify-between text-body-md">
+                <span class="inline-flex items-center gap-gutter-xs text-light-on-surface-variant">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">call</span>
+                  สายด่วนตลาดชุมชน
+                </span>
+                <span class="font-mono text-mono-sm text-light-primary tabular-nums">02-123-4567</span>
+              </div>
+              <div class="flex items-center justify-between text-body-md">
+                <span class="inline-flex items-center gap-gutter-xs text-light-on-surface-variant">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+                  LINE Official ชุมชน
+                </span>
+                <span class="font-mono text-mono-sm text-light-primary">@banraomarket</span>
+              </div>
+              <div class="flex items-center justify-between text-body-md">
+                <span class="inline-flex items-center gap-gutter-xs text-light-on-surface-variant">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">location_on</span>
+                  จุดรับเรื่องหน้างาน
+                </span>
+                <span class="font-body text-body-sm text-light-on-surface">ศาลาประชาคม หมู่ 2</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Customer Ticket History -->
+          <section class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">ประวัติการแจ้งปัญหาของคุณ</h2>
+              <span id="ticket-count" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">2 รายการ</span>
+            </div>
+
+            <div id="ticket-list" class="flex flex-col gap-gutter-md">
+              <article class="p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant">SUP-108 • ORD-203</span>
+                  <span class="px-gutter-sm py-0.5 rounded-full bg-light-surface-variant text-light-primary font-label text-label-sm">แอดมินตอบกลับแล้ว</span>
+                </div>
+                <h3 class="font-title text-title-md text-light-on-surface">ขอเปลี่ยนเวลารับมะม่วงเป็น 17:30 น.</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant">แอดมินสมพร: แจ้งสวนลุงชัยให้เก็บสินค้าไว้ที่ศาลาชุมชนถึง 18:00 น. แล้วครับ</p>
+              </article>
+
+              <article class="p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant">SUP-105 • ทั่วไป</span>
+                  <span class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">ดำเนินการเรียบร้อย</span>
+                </div>
+                <h3 class="font-title text-title-md text-light-on-surface">สอบถามจุดจอดรถสำหรับรับของที่ศาลาหมู่ 2</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant">แอดมินสมพร: สามารถจอดหน้าศาลาประชาคมฝั่งซ้ายได้ฟรี 30 นาทีครับ</p>
+              </article>
+            </div>
+          </section>
+
+        </div>
+      </div>
+
+    </main>
+
+    <footer class="border-t border-light-outline-variant bg-light-surface-container-low py-gutter-lg">
+      <div class="max-w-[1200px] mx-auto px-page-margin flex items-center justify-between text-body-sm text-light-on-surface-variant">
+        <span data-design-text-token="body-sm">ตลาดชุมชนบ้านเรา • สนับสนุนเศรษฐกิจฐานราก</span>
+        <span data-design-text-token="body-sm">เปิดรับออเดอร์ทุกวัน 07:00 – 20:00 น.</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var activeTopic = "ปัญหาการจัดส่ง";
+      var ticketNum = 109;
+
+      document.querySelectorAll(".topic-chip").forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          activeTopic = chip.getAttribute("data-topic");
+          document.querySelectorAll(".topic-chip").forEach(function (c) {
+            var on = c.getAttribute("data-topic") === activeTopic;
+            c.className = on
+              ? "topic-chip px-gutter-md py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm"
+              : "topic-chip px-gutter-md py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm";
+          });
+        });
+      });
+
+      document.getElementById("support-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var subject = document.getElementById("ticket-subject").value.trim();
+        var detail = document.getElementById("ticket-detail").value.trim();
+        var order = document.getElementById("ticket-order").value;
+        if (!subject) return;
+
+        var list = document.getElementById("ticket-list");
+        var article = document.createElement("article");
+        article.className = "p-gutter-md rounded bg-light-surface-container-low border border-light-primary flex flex-col gap-gutter-xs";
+        article.innerHTML =
+          '<div class="flex items-center justify-between">' +
+            '<span class="font-mono text-mono-sm text-light-on-surface-variant">SUP-' + ticketNum + ' • ' + order + '</span>' +
+            '<span class="px-gutter-sm py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">รอแอดมินตรวจสอบ</span>' +
+          '</div>' +
+          '<h3 class="font-title text-title-md text-light-on-surface">' + subject + '</h3>' +
+          '<p class="font-body text-body-sm text-light-on-surface-variant">[' + activeTopic + '] ' + detail + '</p>';
+        list.insertBefore(article, list.firstChild);
+
+        ticketNum += 1;
+        document.getElementById("ticket-count").textContent = list.children.length + " รายการ";
+        document.getElementById("submit-alert").classList.remove("hidden");
+        document.getElementById("ticket-subject").value = "";
+        document.getElementById("ticket-detail").value = "";
+      });
+    })();
+  </script>
+
+
+</body></html>
