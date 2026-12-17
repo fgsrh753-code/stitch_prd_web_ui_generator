@@ -150,7 +150,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <!-- Shared Customer Header -->
     <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant">
       <div class="max-w-[1200px] mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
-        <a href="./desktop_1/code.html" class="flex items-center gap-gutter-sm">
+        <a href="../desktop_1/code.html" class="flex items-center gap-gutter-sm">
           <span class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center">
             <span class="material-symbols-outlined text-[20px]" aria-hidden="true">storefront</span>
           </span>
@@ -167,13 +167,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </label>
 
         <nav aria-label="Main navigation" class="flex items-center gap-gutter-sm">
-          <a href="./desktop_1/code.html" class="px-gutter-md py-1.5 rounded bg-light-surface-variant text-light-primary font-label text-label-lg" data-design-text-token="label-lg">ร้านค้าชุมชน</a>
-          <a href="./desktop_3/code.html" class="px-gutter-md py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg" data-design-text-token="label-lg">สำหรับร้านค้า</a>
+          <a href="../desktop_1/code.html" class="px-gutter-md py-1.5 rounded bg-light-surface-variant text-light-primary font-label text-label-lg" data-design-text-token="label-lg">ร้านค้าชุมชน</a>
+          <a href="../desktop_3/code.html" class="px-gutter-md py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg" data-design-text-token="label-lg">สำหรับร้านค้า</a>
           <button id="open-register" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:border-light-primary hover:text-light-primary transition-colors duration-state-change">
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_add</span>
             <span data-design-text-token="label-lg" class="font-label text-label-lg">สมัครสมาชิก</span>
           </button>
-          <a href="./desktop_2/code.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+          <a href="../desktop_2/code.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_basket</span>
             <span data-design-text-token="label-lg" class="font-label text-label-lg">ตะกร้า</span>
             <span id="cart-count" class="font-mono text-mono-sm px-gutter-xs rounded-full bg-light-secondary text-light-on-secondary tabular-nums" data-design-text-token="mono-sm">3</span>
@@ -246,7 +246,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       ];
 
       var activeCat = "all";
-      var cartCount = 3;
+      var cart = JSON.parse(localStorage.getItem("community-cart") || "{}");
+      var cartCount = Object.keys(cart).reduce(function (sum, id) { return sum + Number(cart[id] || 0); }, 0);
+      document.getElementById("cart-count").textContent = cartCount;
 
       function renderProducts() {
         var grid = document.getElementById("product-grid");
@@ -286,6 +288,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             '</footer>';
 
           card.querySelector(".add-btn").addEventListener("click", function () {
+            cart[p.id] = Number(cart[p.id] || 0) + 1;
+            localStorage.setItem("community-cart", JSON.stringify(cart));
             cartCount += 1;
             document.getElementById("cart-count").textContent = cartCount;
           });
@@ -322,6 +326,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         regModal.classList.add("hidden");
       });
     })();
+  </script>
+
+  <script>
+    if (location.pathname.endsWith('/stitch_prd_web_ui_generator/code.html')) {
+      document.querySelectorAll('a[href^="../desktop_"]').forEach((link) => {
+        link.href = link.getAttribute('href').replace('../', './');
+      });
+    }
   </script>
 
   <!-- Member Registration Modal -->
