@@ -246,7 +246,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       ];
 
       var activeCat = "all";
-      var cartCount = 3;
+      var cart = JSON.parse(localStorage.getItem("community-cart") || "{}");
+      var cartCount = Object.keys(cart).reduce(function (sum, id) { return sum + Number(cart[id] || 0); }, 0);
+      document.getElementById("cart-count").textContent = cartCount;
 
       function renderProducts() {
         var grid = document.getElementById("product-grid");
@@ -286,6 +288,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             '</footer>';
 
           card.querySelector(".add-btn").addEventListener("click", function () {
+            cart[p.id] = Number(cart[p.id] || 0) + 1;
+            localStorage.setItem("community-cart", JSON.stringify(cart));
             cartCount += 1;
             document.getElementById("cart-count").textContent = cartCount;
           });
@@ -322,6 +326,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         regModal.classList.add("hidden");
       });
     })();
+  </script>
+
+  <script>
+    if (location.pathname.endsWith('/stitch_prd_web_ui_generator/code.html')) {
+      document.querySelectorAll('a[href^="../desktop_"]').forEach((link) => {
+        link.href = link.getAttribute('href').replace('../', './');
+      });
+    }
   </script>
 
   <!-- Member Registration Modal -->
