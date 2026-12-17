@@ -389,4 +389,63 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       updateSummary();
     })();
   </script>
+  <script>
+    (() => {
+      const products = [
+        { id: 1, name: 'ผักบุ้งจีนและมะเขือเทศอินทรีย์', shop: 'สวนป้ามาลี', price: 45, unit: 'ชุด' },
+        { id: 2, name: 'น้ำพริกเผาสูตรโบราณ', shop: 'ครัวแม่สมศรี', price: 65, unit: 'กระปุก' },
+        { id: 3, name: 'กระเป๋าสานกระจูดทอมือ OTOP', shop: 'กลุ่มแม่บ้านคลองหลวง', price: 320, unit: 'ใบ' },
+        { id: 4, name: 'มะม่วงน้ำดอกไม้สุกคัดเกรด', shop: 'สวนลุงชัย', price: 95, unit: 'กิโลกรัม' },
+        { id: 5, name: 'สบู่สมุนไพรน้ำมันมะพร้าว-ตะไคร้', shop: 'วิสาหกิจบ้านรักษ์สมุนไพร', price: 55, unit: 'ก้อน' },
+        { id: 6, name: 'ชุดผักสวนครัวพร้อมปรุงต้มยำ', shop: 'สวนป้ามาลี', price: 35, unit: 'ชุด' }
+      ];
+      const list = document.querySelector('section .divide-y');
+      const cartSection = document.querySelector('section');
+      const summary = document.querySelector('aside');
+      if (!list || !cartSection || !summary) return;
+      const readCart = () => JSON.parse(localStorage.getItem('community-cart') || '{}');
+      const saveCart = (cart) => localStorage.setItem('community-cart', JSON.stringify(cart));
+      const updateSummary = (cart) => {
+        const entries = Object.entries(cart).filter(([, quantity]) => Number(quantity) > 0);
+        const total = entries.reduce((sum, [id, quantity]) => {
+          const product = products.find((item) => item.id === Number(id));
+          return sum + (product ? product.price * Number(quantity) : 0);
+        }, 0);
+        cartSection.querySelector('h2').textContent = `รายการสินค้า (${entries.length} รายการ)`;
+        const summaryCount = summary.querySelector('.text-body-md span:first-child');
+        if (summaryCount) summaryCount.textContent = `ราคาสินค้า (${entries.length} รายการ)`;
+        const totals = summary.querySelectorAll('.tabular-nums');
+        if (totals[0]) totals[0].textContent = `฿${total}`;
+        if (totals[1]) totals[1].textContent = `฿${total}`;
+        const confirm = summary.querySelector('button.w-full span');
+        if (confirm) confirm.textContent = `ยืนยันคำสั่งซื้อ ฿${total}`;
+        const badge = document.querySelector('a[href="../desktop_2/code.html"] span:last-child');
+        if (badge) badge.textContent = `ตะกร้า (${Object.values(cart).reduce((sum, quantity) => sum + Number(quantity), 0)})`;
+      };
+      const render = () => {
+        const cart = readCart();
+        const entries = Object.entries(cart).filter(([, quantity]) => Number(quantity) > 0);
+        if (!entries.length) {
+          list.innerHTML = '<div class="py-gutter-xl text-center text-light-on-surface-variant">ยังไม่มีสินค้าในตะกร้า กรุณาเลือกสินค้าเพิ่ม</div>';
+          updateSummary(cart);
+          return;
+        }
+        list.innerHTML = entries.map(([id, quantity]) => {
+          const product = products.find((item) => item.id === Number(id));
+          return `<div class="py-gutter-md flex items-center justify-between gap-gutter-md" data-id="${product.id}"><div class="flex flex-col"><span class="font-title text-title-md text-light-on-surface">${product.name}</span><span class="font-body text-body-sm text-light-on-surface-variant">${product.shop} • ฿${product.price} / ${product.unit}</span></div><div class="flex items-center gap-gutter-md"><div class="inline-flex items-center border border-light-outline-variant rounded"><button type="button" class="px-gutter-sm py-1" data-action="decrease" aria-label="ลดจำนวนสินค้า">−</button><span class="px-gutter-sm font-mono text-mono-sm" data-quantity>${quantity}</span><button type="button" class="px-gutter-sm py-1" data-action="increase" aria-label="เพิ่มจำนวนสินค้า">+</button></div><span class="font-headline text-headline-md text-light-primary tabular-nums w-14 text-right">฿${product.price * Number(quantity)}</span><button type="button" class="text-light-error hover:underline text-sm" data-action="remove" aria-label="ลบสินค้านี้">ลบ</button></div></div>`;
+        }).join('');
+        list.querySelectorAll('[data-action]').forEach((button) => button.addEventListener('click', () => {
+          const id = button.closest('[data-id]').dataset.id;
+          const cart = readCart();
+          if (button.dataset.action === 'increase') cart[id] = Number(cart[id]) + 1;
+          if (button.dataset.action === 'decrease') cart[id] = Math.max(1, Number(cart[id]) - 1);
+          if (button.dataset.action === 'remove') delete cart[id];
+          saveCart(cart);
+          render();
+        }));
+        updateSummary(cart);
+      };
+      render();
+    })();
+  </script>
 </body></html>
