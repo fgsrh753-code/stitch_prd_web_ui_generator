@@ -1,0 +1,402 @@
+<!DOCTYPE html><html lang="th"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>หมวดหมู่สินค้าทั้งหมด — ตลาดชุมชนบ้านเรา</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'warning': '#B45309',
+        'info': '#0369A1',
+        'light-primary': '#1F5E24',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#144218',
+        'light-on-primary-container': '#C8E6C9',
+        'light-secondary': '#1E2220',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#343A37',
+        'light-on-secondary-container': '#F2F4F3',
+        'light-tertiary': '#D97706',
+        'light-on-tertiary': '#2A2A2A',
+        'light-tertiary-container': '#FEF3C7',
+        'light-on-tertiary-container': '#78350F',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF6D6',
+        'light-on-background': '#181A18',
+        'light-surface': '#FFF6D6',
+        'light-surface-dim': '#E8D99B',
+        'light-surface-bright': '#FFF9E3',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FCD86B',
+        'light-surface-container': '#F9EEBD',
+        'light-surface-container-high': '#F3E5A8',
+        'light-surface-container-highest': '#EDE09E',
+        'light-on-surface': '#181A18',
+        'light-surface-variant': '#E2F3DE',
+        'light-on-surface-variant': '#2C352E',
+        'light-outline': '#5F6B62',
+        'light-outline-variant': '#C7C9B8',
+        'light-inverse-surface': '#1E2220',
+        'light-inverse-on-surface': '#F2F4F3',
+        'light-inverse-primary': '#81C784',
+        'dark-primary': '#C3C0FF',
+        'dark-on-primary': '#1F00A4',
+        'dark-primary-container': '#4338CA',
+        'dark-on-primary-container': '#C1BEFF',
+        'dark-secondary': '#FFB3B6',
+        'dark-on-secondary': '#68001A',
+        'dark-secondary-container': '#CC003C',
+        'dark-on-secondary-container': '#FFDCDC',
+        'dark-tertiary': '#6BD8CB',
+        'dark-on-tertiary': '#003732',
+        'dark-tertiary-container': '#005C54',
+        'dark-on-tertiary-container': '#69D6C9',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111416',
+        'dark-on-background': '#E1E2E6',
+        'dark-surface': '#111416',
+        'dark-surface-dim': '#111416',
+        'dark-surface-bright': '#37393D',
+        'dark-surface-container-lowest': '#0C0E11',
+        'dark-surface-container-low': '#191C1F',
+        'dark-surface-container': '#1D2023',
+        'dark-surface-container-high': '#272A2D',
+        'dark-surface-container-highest': '#323538',
+        'dark-on-surface': '#E1E2E6',
+        'dark-surface-variant': '#464554',
+        'dark-on-surface-variant': '#C7C4D7',
+        'dark-outline': '#918FA0',
+        'dark-outline-variant': '#464554',
+        'dark-inverse-surface': '#E1E2E6',
+        'dark-inverse-on-surface': '#2E3134',
+        'dark-inverse-primary': '#5148D7',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alegreya"', 'sans-serif'],
+        'headline': ['"Alegreya"', 'sans-serif'],
+        'title': ['"Recursive"', 'sans-serif'],
+        'body': ['"Recursive"', 'sans-serif'],
+        'label': ['"Recursive"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700&amp;family=Recursive:wght@400;500;600&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    body { font-family: "Recursive", "Noto Sans Thai", sans-serif; }
+    .font-headline, .font-display { font-family: "Alegreya", "Noto Sans Thai", sans-serif; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Customer Header -->
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <a href="../desktop_1/code.html" class="flex items-center gap-gutter-sm">
+          <span class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">storefront</span>
+          </span>
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">ตลาดชุมชนบ้านเรา</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">ชุมชนคลองบางหลวง • ส่งไวในพื้นที่</span>
+          </div>
+        </a>
+
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="search" class="relative flex items-center w-72">
+          <span class="sr-only font-label text-label-lg" data-design-text-token="label-lg">ค้นหาหมวดหมู่หรือสินค้า</span>
+          <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-gutter-md pointer-events-none">search</span>
+          <input id="search-categories" type="search" placeholder="ค้นหาหมวดหมู่หรือสินค้า..." class="w-full pl-9 pr-gutter-md py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        </label>
+
+        <nav aria-label="Main navigation" class="flex items-center gap-gutter-sm">
+          <a href="../desktop_1/code.html" class="px-gutter-md py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg" data-design-text-token="label-lg">ร้านค้าชุมชน</a>
+          <a href="../desktop_4/code.html" class="px-gutter-md py-1.5 rounded bg-light-surface-variant text-light-primary font-label text-label-lg" data-design-text-token="label-lg">หมวดหมู่ทั้งหมด</a>
+          <a href="../desktop_3/code.html" class="px-gutter-md py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg" data-design-text-token="label-lg">สำหรับร้านค้า</a>
+          <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:border-light-primary hover:text-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_add</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">สมัครสมาชิก</span>
+          </button>
+          <a href="../desktop_2/code.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_basket</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">ตะกร้า</span>
+            <span id="cart-count" class="font-mono text-mono-sm px-gutter-xs rounded-full bg-light-secondary text-light-on-secondary tabular-nums" data-design-text-token="mono-sm">3</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-[1200px] w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-section">
+
+      <!-- Page Header -->
+      <section class="flex flex-wrap items-end justify-between gap-gutter-lg border-b border-light-outline-variant pb-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">หน้าแรก / หมวดหมู่สินค้าทั้งหมด</span>
+          <h1 class="font-display text-display-lg text-light-on-surface" data-design-text-token="display-lg">หมวดหมู่สินค้าทั้งหมดในชุมชน</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">เลือกดูสินค้าแยกตามประเภทจาก 18 ร้านค้าในชุมชนคลองบางหลวง</p>
+        </div>
+        <span class="font-mono text-mono-sm px-gutter-md py-1 rounded-full bg-light-surface-container text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">6 หมวดหมู่ • 53 รายการ</span>
+      </section>
+
+      <!-- Categories Grid -->
+      <section aria-label="รายการหมวดหมู่สินค้า" class="grid grid-cols-3 gap-gutter-xl items-stretch">
+
+        <article data-cat="fresh" role="button" tabindex="0" class="cat-card rounded-md bg-light-surface-container-lowest border-2 border-light-primary overflow-hidden flex flex-col cursor-pointer transition-colors duration-state-change">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAwD-G0dwTsrFAdcGB5NxWqHDE4Lj6JBqoxs1TsosWBBC0RA0Jepslbdu1BjtzzvrhCNr97nJVGTZv757FWSsYCaTFjBNXKiaaKWsWE2qQzUsRrPlYXg-4Q3heqCWJ4pksZVk5-SkfV_g4TKfc0-u8Ea08XOnd_zNH9Cs6iKgiF8xCj5tbIEE-Sr8F9A3xxoPOXPhYkuuYDznj9yZiPBe-o948s448fNHDWPHlU-QzchASknv9t" alt="ผักสดและผลไม้" class="w-full h-44 object-cover">
+          <div class="p-gutter-lg flex flex-col gap-gutter-xs flex-1 justify-between">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">ผักสดและผลไม้</h2>
+                <span class="font-mono text-mono-sm px-gutter-sm py-0.5 rounded-full bg-light-surface-variant text-light-primary tabular-nums" data-design-text-token="mono-sm">14 รายการ</span>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">ผักอินทรีย์เก็บสดเช้า ผลไม้ตามฤดูกาลจากสวนป้ามาลีและสวนลุงชัย</p>
+            </div>
+            <span class="font-label text-label-lg text-light-primary pt-gutter-sm inline-flex items-center gap-gutter-xs">
+              <span>กำลังแสดงหมวดหมู่นี้</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+            </span>
+          </div>
+        </article>
+
+        <article data-cat="food" role="button" tabindex="0" class="cat-card rounded-md bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary overflow-hidden flex flex-col cursor-pointer transition-colors duration-state-change">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBrVDC-a906y73x2Sz_7ITOnFG-14CTn1LQRiqPFACfKR4hO4aghCQ5RJHW3uSaZ8_aHoS6kYPOUlO-5hg8Z1LbnrH2-Wm320_3rNrFuu4C-5l3f9ev9OF0VqDt3EHEU4mJfQRaQQOmUP9_bEaecUY68SUzqiPDfy3QSAcajJiUjSSFgIxGnqIEowgOJoAczwE9HanH4xLgShdGAFeN22CpoOu4fbGmFlXgWL76XHn-gJ8Xzxn_2ktAEWA" alt="อาหารและเครื่องแกง" class="w-full h-44 object-cover">
+          <div class="p-gutter-lg flex flex-col gap-gutter-xs flex-1 justify-between">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">อาหารและเครื่องแกง</h2>
+                <span class="font-mono text-mono-sm px-gutter-sm py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">11 รายการ</span>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">น้ำพริกเผา เครื่องแกงตำมือ กับข้าวทำสดใหม่ทุกวัน</p>
+            </div>
+            <span class="font-label text-label-lg text-light-on-surface-variant pt-gutter-sm inline-flex items-center gap-gutter-xs">
+              <span>ดูสินค้าในหมวดนี้</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+            </span>
+          </div>
+        </article>
+
+        <article data-cat="otop" role="button" tabindex="0" class="cat-card rounded-md bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary overflow-hidden flex flex-col cursor-pointer transition-colors duration-state-change">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAFhnjHP_XLmnjKg4luKlqTGC5mC0bff1L_hfn4unYIk0kKZbunqUMvA9RsVolKLcko4zFal7ARTvtVECSl2uPnZOmlp0jwfAFRdaMzn_KtSooYxpp8DwDqFiGm29L1bss6OcbaB8MxTYHRbLeL2JJGJjs-4uxwdz_fCJ-84UC2IJBa1eS0HGALelvyH4foXrH5_Bh3ukuUKBGKeuxYedunPY5V7PXUJvDHDYNMeNLnQCkJF0gD5lAr" alt="สินค้า OTOP และงานฝีมือ" class="w-full h-44 object-cover">
+          <div class="p-gutter-lg flex flex-col gap-gutter-xs flex-1 justify-between">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">สินค้า OTOP และงานฝีมือ</h2>
+                <span class="font-mono text-mono-sm px-gutter-sm py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">8 รายการ</span>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">กระเป๋าสานกระจูด ผ้าทอมือ และงานจักสานกลุ่มแม่บ้านคลองหลวง</p>
+            </div>
+            <span class="font-label text-label-lg text-light-on-surface-variant pt-gutter-sm inline-flex items-center gap-gutter-xs">
+              <span>ดูสินค้าในหมวดนี้</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+            </span>
+          </div>
+        </article>
+
+        <article data-cat="daily" role="button" tabindex="0" class="cat-card rounded-md bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary overflow-hidden flex flex-col cursor-pointer transition-colors duration-state-change">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrA2vExMcYm47yE7_12bNK-QlikvXsHZ_BBFfRjge9Mzpw0hQ5sDqRm4ACj5LJF3tI5PaJFW967uqXngTExXfn6lYAUu489dH3sZGVWvsEhjAlU88a819xLB_GlK0svWPIJMkLd9nvwk9fB9cyqjmHQwMHoQu4bg8f1WY4twjwacRP9AD5RE9Mv0cY5HdkWB3i120heb6CyBTuqX9CDGLtWR1_1oUoj9WmXjkKM0u84aB1veT_AfFoTvpYF8" alt="ของใช้ในบ้านและสมุนไพร" class="w-full h-44 object-cover">
+          <div class="p-gutter-lg flex flex-col gap-gutter-xs flex-1 justify-between">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">ของใช้ในบ้านและสมุนไพร</h2>
+                <span class="font-mono text-mono-sm px-gutter-sm py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">9 รายการ</span>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">สบู่สมุนไพร น้ำยาล้างจานธรรมชาติ และของใช้ประจำวัน</p>
+            </div>
+            <span class="font-label text-label-lg text-light-on-surface-variant pt-gutter-sm inline-flex items-center gap-gutter-xs">
+              <span>ดูสินค้าในหมวดนี้</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+            </span>
+          </div>
+        </article>
+
+        <article data-cat="seasonal" role="button" tabindex="0" class="cat-card rounded-md bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary overflow-hidden flex flex-col cursor-pointer transition-colors duration-state-change">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAwDmVbMtxgF3FVJMzewDBlXxFWcAmGfk4r37R7zCioSjso4e87WPvJAvK_a7lpgB513jMKoZ-NyVJSincEyi--V3z0n9jxHdCBz-fKgeQI8EMEyRqMLPDudbQ4Ta7FsZ-weYMPdOvsZGTknJ31FKPDnm6eQEaTWuM_Tc_Cgw5V_TFHa0DABBfpNSUkw1THlB4OkaTdWj967rop7r9yM4axav05y7LUdxHuyN3v-xEypIl9gw" alt="ผลไม้ตามฤดูกาล" class="w-full h-44 object-cover">
+          <div class="p-gutter-lg flex flex-col gap-gutter-xs flex-1 justify-between">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">ผลไม้ตามฤดูกาล</h2>
+                <span class="font-mono text-mono-sm px-gutter-sm py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">6 รายการ</span>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">มะม่วงน้ำดอกไม้สุก ส้มโอ และผลไม้คัดเกรดส่งตรงจากสวน</p>
+            </div>
+            <span class="font-label text-label-lg text-light-on-surface-variant pt-gutter-sm inline-flex items-center gap-gutter-xs">
+              <span>ดูสินค้าในหมวดนี้</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+            </span>
+          </div>
+        </article>
+
+        <article data-cat="gift" role="button" tabindex="0" class="cat-card rounded-md bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary overflow-hidden flex flex-col cursor-pointer transition-colors duration-state-change">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAMbH-GrCyU4szT-AGseLJIW1cYvclkeeEqmUNFt6Or6w5xcjnDWGAsVCLDylirAtpkG5JoWQZ4yUAkMs9ALaA2DgMH9dtrD0M5lOiuNWAtlIENiiCnQyRnNzo7jTmxcwBSyXReHLNvl1cnZ0LqbzHPqH_7rAsP0_UX1J-SeSMgV1j2EyjtFRGlq5fmykhcseaXcqLclyo4P4r47nnDdGp1aTcNB3sN7-GakbX_i2e1lECXU38" alt="ชุดของฝากชุมชน" class="w-full h-44 object-cover">
+          <div class="p-gutter-lg flex flex-col gap-gutter-xs flex-1 justify-between">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">ชุดของฝากชุมชน</h2>
+                <span class="font-mono text-mono-sm px-gutter-sm py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">5 รายการ</span>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">กระเช้าของขวัญและเซตสินค้าชุมชนสำหรับเทศกาลสำคัญ</p>
+            </div>
+            <span class="font-label text-label-lg text-light-on-surface-variant pt-gutter-sm inline-flex items-center gap-gutter-xs">
+              <span>ดูสินค้าในหมวดนี้</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+            </span>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- Selected Category Products Preview -->
+      <section class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <h2 id="selected-cat-title" class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">สินค้าในหมวด: ผักสดและผลไม้</h2>
+          <span id="selected-cat-count" class="font-body text-body-sm text-light-on-surface-variant">แสดง 3 รายการยอดนิยม</span>
+        </div>
+        <div id="cat-products-grid" class="grid grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Filtered products rendered by JS -->
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="border-t border-light-outline-variant bg-light-surface-container-low py-gutter-lg">
+      <div class="max-w-[1200px] mx-auto px-page-margin flex items-center justify-between text-body-sm text-light-on-surface-variant">
+        <span data-design-text-token="body-sm">ตลาดชุมชนบ้านเรา • สนับสนุนเศรษฐกิจฐานราก</span>
+        <span data-design-text-token="body-sm">เปิดรับออเดอร์ทุกวัน 07:00 – 20:00 น.</span>
+      </div>
+    </footer>
+  </div>
+
+  <script data-stitch-original-script="812ec7b2b686750e===../../images/prod_veggies.jpg|||812ec7b2b686750e===../../images/prod_veggies.jpg|||e1e1824db1f3141f===../../images/prod_mango.jpg|||307cfcdb1fcd2a45===../../images/prod_chili_paste.jpg|||5dc16b0feab73c5a===../../images/prod_woven_bag.jpg|||fb47827551f8c4e5===../../images/prod_coconut_soap.jpg|||e1e1824db1f3141f===../../images/prod_mango.jpg|||38c61be79df60a66===../../images/market_hero.jpg">
+    (function () {
+      var CAT_NAMES = {
+        fresh: "ผักสดและผลไม้",
+        food: "อาหารและเครื่องแกง",
+        otop: "สินค้า OTOP และงานฝีมือ",
+        daily: "ของใช้ในบ้านและสมุนไพร",
+        seasonal: "ผลไม้ตามฤดูกาล",
+        gift: "ชุดของฝากชุมชน"
+      };
+
+      var ITEMS = [
+        { name: "ผักบุ้งจีนและมะเขือเทศอินทรีย์", shop: "สวนป้ามาลี • หมู่ 3", cat: "fresh", price: 45, img:"htt" },
+        { name: "ชุดผักสวนครัวพร้อมปรุงต้มยำ", shop: "สวนป้ามาลี • หมู่ 3", cat: "fresh", price: 35, img: "https://lh3.googleusercontent.com/aida/ALJJyrAwD-G0dwTsrFAdcGB5NxWqHDE4Lj6JBqoxs1TsosWBBC0RA0Jepslbdu1BjtzzvrhCNr97nJVGTZv757FWSsYCaTFjBNXKiaaKWsWE2qQzUsRrPlYXg-4Q3heqCWJ4pksZVk5-SkfV_g4TKfc0-u8Ea08XOnd_zNH9Cs6iKgiF8xCj5tbIEE-Sr8F9A3xxoPOXPhYkuuYDznj9yZiPBe-o948s448fNHDWPHlU-QzchASknv9t" },
+        { name: "มะม่วงน้ำดอกไม้สุกคัดเกรด", shop: "สวนลุงชัย • หมู่ 5", cat: "fresh", price: 95, img: "https://lh3.googleusercontent.com/aida/ALJJyrAwDmVbMtxgF3FVJMzewDBlXxFWcAmGfk4r37R7zCioSjso4e87WPvJAvK_a7lpgB513jMKoZ-NyVJSincEyi--V3z0n9jxHdCBz-fKgeQI8EMEyRqMLPDudbQ4Ta7FsZ-weYMPdOvsZGTknJ31FKPDnm6eQEaTWuM_Tc_Cgw5V_TFHa0DABBfpNSUkw1THlB4OkaTdWj967rop7r9yM4axav05y7LUdxHuyN3v-xEypIl9gw" },
+        { name: "น้ำพริกเผาสูตรโบราณ (กระปุกแก้ว)", shop: "ครัวแม่สมศรี • หมู่ 1", cat: "food", price: 65, img: "https://lh3.googleusercontent.com/aida/ALJJyrBrVDC-a906y73x2Sz_7ITOnFG-14CTn1LQRiqPFACfKR4hO4aghCQ5RJHW3uSaZ8_aHoS6kYPOUlO-5hg8Z1LbnrH2-Wm320_3rNrFuu4C-5l3f9ev9OF0VqDt3EHEU4mJfQRaQQOmUP9_bEaecUY68SUzqiPDfy3QSAcajJiUjSSFgIxGnqIEowgOJoAczwE9HanH4xLgShdGAFeN22CpoOu4fbGmFlXgWL76XHn-gJ8Xzxn_2ktAEWA" },
+        { name: "กระเป๋าสานกระจูดทอมือ OTOP", shop: "กลุ่มแม่บ้านคลองหลวง", cat: "otop", price: 320, img: "https://lh3.googleusercontent.com/aida/ALJJyrAFhnjHP_XLmnjKg4luKlqTGC5mC0bff1L_hfn4unYIk0kKZbunqUMvA9RsVolKLcko4zFal7ARTvtVECSl2uPnZOmlp0jwfAFRdaMzn_KtSooYxpp8DwDqFiGm29L1bss6OcbaB8MxTYHRbLeL2JJGJjs-4uxwdz_fCJ-84UC2IJBa1eS0HGALelvyH4foXrH5_Bh3ukuUKBGKeuxYedunPY5V7PXUJvDHDYNMeNLnQCkJF0gD5lAr" },
+        { name: "สบู่สมุนไพรน้ำมันมะพร้าว-ตะไคร้", shop: "วิสาหกิจบ้านรักษ์สมุนไพร", cat: "daily", price: 55, img: "https://lh3.googleusercontent.com/aida/ALJJyrA2vExMcYm47yE7_12bNK-QlikvXsHZ_BBFfRjge9Mzpw0hQ5sDqRm4ACj5LJF3tI5PaJFW967uqXngTExXfn6lYAUu489dH3sZGVWvsEhjAlU88a819xLB_GlK0svWPIJMkLd9nvwk9fB9cyqjmHQwMHoQu4bg8f1WY4twjwacRP9AD5RE9Mv0cY5HdkWB3i120heb6CyBTuqX9CDGLtWR1_1oUoj9WmXjkKM0u84aB1veT_AfFoTvpYF8" },
+        { name: "มะม่วงน้ำดอกไม้สุก 2 กก.", shop: "สวนลุงชัย • หมู่ 5", cat: "seasonal", price: 180, img: "https://lh3.googleusercontent.com/aida/ALJJyrAwDmVbMtxgF3FVJMzewDBlXxFWcAmGfk4r37R7zCioSjso4e87WPvJAvK_a7lpgB513jMKoZ-NyVJSincEyi--V3z0n9jxHdCBz-fKgeQI8EMEyRqMLPDudbQ4Ta7FsZ-weYMPdOvsZGTknJ31FKPDnm6eQEaTWuM_Tc_Cgw5V_TFHa0DABBfpNSUkw1THlB4OkaTdWj967rop7r9yM4axav05y7LUdxHuyN3v-xEypIl9gw" },
+        { name: "กระเช้าของฝากคลองบางหลวง", shop: "ศูนย์รวมสินค้าชุมชน", cat: "gift", price: 450, img: "https://lh3.googleusercontent.com/aida/ALJJyrAMbH-GrCyU4szT-AGseLJIW1cYvclkeeEqmUNFt6Or6w5xcjnDWGAsVCLDylirAtpkG5JoWQZ4yUAkMs9ALaA2DgMH9dtrD0M5lOiuNWAtlIENiiCnQyRnNzo7jTmxcwBSyXReHLNvl1cnZ0LqbzHPqH_7rAsP0_UX1J-SeSMgV1j2EyjtFRGlq5fmykhcseaXcqLclyo4P4r47nnDdGp1aTcNB3sN7-GakbX_i2e1lECXU38" }
+      ];
+
+      var selectedCat = "fresh";
+      var cartCount = 3;
+
+      function renderSelected() {
+        var grid = document.getElementById("cat-products-grid");
+        var q = document.getElementById("search-categories").value.trim().toLowerCase();
+        var list = ITEMS.filter(function (item) {
+          if (q) return item.name.toLowerCase().indexOf(q) !== -1 || item.shop.toLowerCase().indexOf(q) !== -1;
+          return item.cat === selectedCat;
+        });
+        document.getElementById("selected-cat-title").textContent = q ? 'ผลการค้นหา: "' + q + '"' : "สินค้าในหมวด: " + CAT_NAMES[selectedCat];
+        document.getElementById("selected-cat-count").textContent = "แสดง " + list.length + " รายการ";
+
+        grid.innerHTML = "";
+        list.forEach(function (item) {
+          var card = document.createElement("article");
+          card.className = "rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center gap-gutter-md";
+          card.innerHTML =
+            '<img src="' + item.img + '" alt="' + item.name + '" class="w-20 h-20 rounded object-cover shrink-0">' +
+            '<div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">' +
+              '<h3 class="font-title text-title-md text-light-on-surface truncate">' + item.name + '</h3>' +
+              '<p class="font-body text-body-sm text-light-on-surface-variant truncate">' + item.shop + '</p>' +
+              '<div class="flex items-center justify-between pt-gutter-xs">' +
+                '<span class="font-headline text-headline-md text-light-primary tabular-nums">฿' + item.price + '</span>' +
+                '<button type="button" class="add-item px-gutter-md py-1 rounded bg-light-primary text-light-on-primary font-label text-label-sm">+ เพิ่ม</button>' +
+              '</div>' +
+            '</div>';
+          card.querySelector(".add-item").addEventListener("click", function () {
+            cartCount += 1;
+            document.getElementById("cart-count").textContent = cartCount;
+          });
+          grid.appendChild(card);
+        });
+      }
+
+      document.querySelectorAll(".cat-card").forEach(function (card) {
+        card.addEventListener("click", function () {
+          selectedCat = card.getAttribute("data-cat");
+          document.querySelectorAll(".cat-card").forEach(function (c) {
+            var active = c.getAttribute("data-cat") === selectedCat;
+            c.className = active
+              ? "cat-card rounded-md bg-light-surface-container-lowest border-2 border-light-primary overflow-hidden flex flex-col cursor-pointer transition-colors duration-state-change"
+              : "cat-card rounded-md bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary overflow-hidden flex flex-col cursor-pointer transition-colors duration-state-change";
+          });
+          renderSelected();
+        });
+      });
+
+      document.getElementById("search-categories").addEventListener("input", renderSelected);
+      renderSelected();
+    })();
+  </script>
+
+
+</body></html>
