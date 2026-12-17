@@ -321,5 +321,72 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </main>
   </div>
 
+  <script>
+    (() => {
+      const cartSection = document.querySelector('section');
+      const list = cartSection?.querySelector(':scope > div.divide-y');
+      const summary = document.querySelector('aside');
+      if (!list || !summary) return;
 
+      const prices = [45, 65, 320];
+
+      const updateSummary = () => {
+        const rows = [...list.children];
+        let total = 0;
+        rows.forEach((row) => {
+          const quantity = Number(row.querySelector('[data-quantity]')?.textContent || 0);
+          const price = Number(row.dataset.price || 0);
+          total += quantity * price;
+          const lineTotal = row.querySelector('[data-line-total]');
+          if (lineTotal) lineTotal.textContent = `฿${quantity * price}`;
+        });
+
+        const count = cartSection.querySelector('h2');
+        if (count) count.textContent = `รายการสินค้า (${rows.length} รายการ)`;
+        const summaryCount = summary.querySelector('.text-body-md span:first-child');
+        if (summaryCount) summaryCount.textContent = `ราคาสินค้า (${rows.length} รายการ)`;
+        const totals = summary.querySelectorAll('.tabular-nums');
+        const summaryPrice = totals[0];
+        const summaryTotal = totals[1];
+        const confirmText = summary.querySelector('button.w-full span');
+        if (summaryPrice) summaryPrice.textContent = `฿${total}`;
+        if (summaryTotal) summaryTotal.textContent = `฿${total}`;
+        if (confirmText) confirmText.textContent = `ยืนยันคำสั่งซื้อ ฿${total}`;
+      };
+
+      [...list.children].forEach((row, index) => {
+        row.dataset.price = prices[index] || 0;
+        const controls = row.querySelector('.inline-flex');
+        const quantity = controls?.querySelector('span');
+        const buttons = controls?.querySelectorAll('button');
+        const lineTotal = row.querySelector('.w-14');
+        if (!controls || !quantity || !buttons || buttons.length < 2 || !lineTotal) return;
+
+        quantity.dataset.quantity = 'true';
+        lineTotal.dataset.lineTotal = 'true';
+        buttons[0].setAttribute('aria-label', 'ลดจำนวนสินค้า');
+        buttons[1].setAttribute('aria-label', 'เพิ่มจำนวนสินค้า');
+        buttons[0].addEventListener('click', () => {
+          quantity.textContent = String(Math.max(1, Number(quantity.textContent) - 1));
+          updateSummary();
+        });
+        buttons[1].addEventListener('click', () => {
+          quantity.textContent = String(Number(quantity.textContent) + 1);
+          updateSummary();
+        });
+
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.className = 'text-light-error hover:underline text-sm';
+        remove.textContent = 'ลบ';
+        remove.setAttribute('aria-label', 'ลบสินค้านี้');
+        remove.addEventListener('click', () => {
+          row.remove();
+          updateSummary();
+        });
+        controls.parentElement.append(remove);
+      });
+      updateSummary();
+    })();
+  </script>
 </body></html>
